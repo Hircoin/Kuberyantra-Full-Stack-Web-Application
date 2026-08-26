@@ -1,0 +1,17 @@
+import mongoose from 'mongoose';
+import { Schema } from 'mongoose';
+
+// Define the schema for Shortterm
+const ShorttermSchema = new Schema({
+  date: { type: Date, required: true, unique: true }, // Add date field
+  TodayDate: {
+    Buy: [{ type: Schema.Types.Mixed }], // Assuming the structure of Buy, Hold, and Sell arrays
+    Hold: [{ type: Schema.Types.Mixed }],
+    exitbuy: [{ type: Schema.Types.Mixed }]
+  }
+});
+
+// Create and export the model for Shortterm
+const Shortterm = mongoose.model('Shortterm', ShorttermSchema);
+
+export default Shortterm;
